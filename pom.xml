@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Coordonnées du projet parent -->
+    <groupId>com.hybridcar</groupId>
+    <artifactId>hybridcar-soa-system</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging> <!-- CRITIQUE : doit être "pom" -->
+
+    <!-- Propriétés globales -->
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring-boot.version>3.1.5</spring-boot.version>
+    </properties>
+
+    <!-- Liste des modules -->
+    <modules>
+        <module>vehicle-simulator-soap</module>
+        <module>central-management-rest</module>
+    </modules>
+
+    <!-- Gestion des dépendances pour TOUS les modules -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- BOM Spring Boot (gère toutes les versions Spring) -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Plugin Spring Boot pour tous les modules -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
